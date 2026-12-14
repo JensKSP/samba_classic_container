@@ -1,0 +1,4 @@
+# Keep private DSM exports and image archives out of the build context.
+*.local.json
+*.tar
+.git

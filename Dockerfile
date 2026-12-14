@@ -1,13 +1,11 @@
 FROM servercontainers/samba AS samba_classic
 
-#RUN apk del samba \
-#	&& apk add --no-cache "samba=4.10.18-r0" \
-#		--repository=https://dl-cdn.alpinelinux.org/alpine/v3.10/main
-
 COPY ./nmbd /container/config/runit/nmbd
 
-RUN chmod +x /container/config/runit/nmbd/run
-		
+# Alpine links /var/run to /run. The upstream entrypoint creates both paths.
+RUN chmod +x /container/config/runit/nmbd/run \
+    && sed -i 's|^mkdir /run/samba /var/run/samba$|mkdir -p /run/samba /var/run/samba|' /container/scripts/entrypoint.sh
+
 EXPOSE 137/udp
 EXPOSE 138/udp
 
