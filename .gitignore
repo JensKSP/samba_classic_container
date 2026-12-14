@@ -1,0 +1,3 @@
+# Private DSM configurations and exported images
+*.local.json
+*.tar

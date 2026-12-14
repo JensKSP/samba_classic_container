@@ -4,8 +4,8 @@
    "cmd" : "runsvdir -P /container/config/runit",
    "cpu_priority" : 50,
    "enable_publish_all_ports" : false,
-   "enable_restart_policy" : true,
-   "enabled" : true,
+   "enable_restart_policy" : false,
+   "enabled" : false,
    "entrypoint_default" : "/container/scripts/entrypoint.sh",
    "env_variables" : [
       {
@@ -26,17 +26,13 @@
       },
       {
          "key" : "SAMBA_GLOBAL_STANZA",
-         "value" : "netbios name = SambaCC; ntlm auth = yes; lanman auth = yes; bind interfaces only = No; map to guest = Bad user; mangle prefix = 6; server min protocol = CORE; server max protocol = SMB3; wins support = yes; server signing = no;  lm announce = auto; unix extensions = no;  wide links = yes;  follow symlinks = yes; socket options = TCP_NODELAY; preferred master = yes; encrypt passwords = yes;"
+         "value" : "netbios name = SambaCC; ntlm auth = yes; lanman auth = yes; bind interfaces only = No; map to guest = Bad user; mangle prefix = 6; server min protocol = CORE; server max protocol = SMB3; wins support = yes; server signing = no;  lm announce = auto; unix extensions = no;  wide links = no; follow symlinks = no; socket options = TCP_NODELAY; preferred master = yes; encrypt passwords = yes;"
       },
       {
          "key" : "SAMBA_CONF_LOG_LEVEL",
          "value" : "3 passdb:5 auth:5"
       },
-	  {
-         "key" : "ACCOUNT_bridge",
-         "value" : "bridge:1000:C72F48CEA46F18FCC2265B23734E0DAC:4CEEB683F517497D82ACB6E58BBB9740:[U          ]:LCT-623ED29B:"
-      },
-	  {
+      {
          "key" : "GROUPS_bridge",
          "value" : "users"
       },
@@ -69,28 +65,7 @@
       }
    ],
    "network_mode" : "localnetwork",
-   "port_bindings" : [
-      {
-         "container_port" : 137,
-         "host_port" : 0,
-         "type" : "udp"
-      },
-      {
-         "container_port" : 138,
-         "host_port" : 0,
-         "type" : "udp"
-      },
-      {
-         "container_port" : 139,
-         "host_port" : 0,
-         "type" : "tcp"
-      },
-      {
-         "container_port" : 445,
-         "host_port" : 0,
-         "type" : "tcp"
-      }
-   ],
+   "port_bindings" : [],
    "privileged" : false,
    "shortcut" : {
       "enable_shortcut" : false,
