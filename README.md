@@ -53,5 +53,7 @@ DIR Z:\
 ```
 
 **Compatibility depends on the client and the Samba build.** The base image
-tracks an unpinned tag. Check the [effective configuration](docs/manual.md#check-the-server)
-and test with your DOS client before relying on a new build.
+tracks an unpinned tag. The [password helper](docs/manual.md#prepare-a-private-configuration)
+in the tested image creates NT credentials. Clients limited to LAN Manager
+authentication cannot use them. Check the [effective configuration](docs/manual.md#check-the-server)
+and test a transfer from your DOS client before relying on a new build.

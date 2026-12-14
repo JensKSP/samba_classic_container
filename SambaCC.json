@@ -26,7 +26,7 @@
       },
       {
          "key" : "SAMBA_GLOBAL_STANZA",
-         "value" : "netbios name = SambaCC; ntlm auth = yes; lanman auth = yes; bind interfaces only = No; map to guest = Bad user; mangle prefix = 6; server min protocol = CORE; server max protocol = SMB3; wins support = yes; server signing = no;  lm announce = auto; unix extensions = no;  wide links = no; follow symlinks = no; socket options = TCP_NODELAY; preferred master = yes; encrypt passwords = yes;"
+         "value" : "netbios name = SambaCC; ntlm auth = ntlmv1-permitted; lanman auth = yes; bind interfaces only = No; map to guest = Bad user; mangle prefix = 6; server min protocol = CORE; server max protocol = SMB3; wins support = yes; server signing = no; lm announce = auto; unix extensions = no; wide links = no; follow symlinks = no; socket options = TCP_NODELAY; preferred master = yes;"
       },
       {
          "key" : "SAMBA_CONF_LOG_LEVEL",

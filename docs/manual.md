@@ -88,6 +88,12 @@ and run the image's interactive password helper. If you already have a
 private copy, keep that file and skip the copy step. Reuse its account
 record unless you intend to change the password.
 
+**Check your client first.** Some early DOS clients can authenticate
+only with LAN Manager (LM). The helper in the tested Samba 4.23.8 image
+creates an NT password record without an LM hash. An LM-only client
+cannot log in with that record, even when it can browse the server.
+Check whether your DOS client supports NTLM before relying on this setup.
+
 ```sh
 umask 077
 cp -n SambaCC.json SambaCC.local.json
@@ -158,11 +164,31 @@ address. It can change when recreated. Look for a `[CC]` section with
 `path = /shares/CC` and `valid users = bridge`. Confirm that the UID matches
 the one on the NAS and `HELLO.TXT` is visible in the mount.
 
-Samba 4.23.8 accepted the sample share configuration in an offline
-`testparm` check with warnings for the deprecated `lanman auth` and
-`encrypt passwords` options. That check covers configuration parsing.
-A successful DOS login still depends on the client and authentication
-methods supported by your image.
+### Understand the authentication settings
+
+- Samba 4.23.8 defaults [`encrypt passwords`](https://www.samba.org/samba/docs/4.23/man-html/smb.conf.5.html#ENCRYPTPASSWORDS) to `yes`.
+  The template omits the deprecated override. On an older private copy,
+  remove `encrypt passwords = yes` from `SAMBA_GLOBAL_STANZA`.
+- `ntlm auth = ntlmv1-permitted` spells out what Samba 4.23.8 calls the
+  previous setting of `yes`. It allows NTLMv1 as well as NTLMv2.
+- Expect a warning for [`lanman auth`](https://www.samba.org/samba/docs/4.23/man-html/smb.conf.5.html#LANMANAUTH).
+  Samba has deprecated this option. The template retains it for existing
+  LM-only setups with compatible account records. If your clients support
+  NTLM, remove `lanman auth = yes` from your private copy. Samba 4.23.8
+  then disables LM authentication by default.
+
+### Verification scope
+
+An isolated Docker test with Samba 4.23.8 checked the account helper,
+UID mapping, share settings and container health. Using a disposable
+account, `smbclient` copied a file both ways over loopback with default
+negotiation and again with SMB1 (NT1). Both copies matched the original.
+The NTLM-only configuration also passed `testparm` without deprecation
+warnings.
+
+These tests used no external network or NAS folders. Verify DSM import,
+macvlan, NetBIOS discovery and authentication from your own DOS client
+before relying on the share.
 
 ## Map the drive in DOS
 
